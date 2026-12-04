@@ -3,3 +3,5 @@ autogluon
 xgboost==1.6.0
 shap==0.46
 matplotlib>=3.7
+# Keep SHAP 0.46's legacy color dtype conversions compatible.
+numpy==1.26.4
