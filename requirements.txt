@@ -20,3 +20,6 @@ matplotlib>=3.7
 
 # AutoGluon 1.0 still imports pkg_resources for XGBoost.
 setuptools==80.9.0
+
+# Streamlit tables need an Arrow build that still supports NumPy 1.x.
+pyarrow==22.0.0
