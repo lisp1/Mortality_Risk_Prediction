@@ -23,3 +23,7 @@ setuptools==80.9.0
 
 # Streamlit tables need an Arrow build that still supports NumPy 1.x.
 pyarrow==22.0.0
+
+# Serialized XGBoost variants import Dask on Streamlit.
+dask[dataframe]==2024.12.1
+distributed==2024.12.1
