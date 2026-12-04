@@ -1,7 +1,22 @@
 streamlit==1.41.0
-autogluon
-xgboost==1.6.0
-shap==0.46
-matplotlib>=3.7
-# Keep SHAP 0.46's legacy color dtype conversions compatible.
+# Match the versions used to serialize the deployed AutoGluon predictors.
+# Use only tabular inference dependencies, not the multimodal/time-series stacks.
+autogluon.tabular==1.0.0
 numpy==1.26.4
+pandas==2.1.4
+scipy==1.10.1
+scikit-learn==1.4.1.post1
+xgboost==1.7.6
+lightgbm==4.1.0
+catboost==1.2.2
+fastai==2.7.14
+# Use CPU wheels on the Python 3.11 Linux x86-64 Streamlit environment.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.0.1%2Bcpu-cp311-cp311-linux_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.11"
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.15.2%2Bcpu-cp311-cp311-linux_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.11"
+torch==2.0.1 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version != "3.11"
+torchvision==0.15.2 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version != "3.11"
+shap==0.46.0
+matplotlib>=3.7
+
+# AutoGluon 1.0 still imports pkg_resources for XGBoost.
+setuptools==80.9.0
